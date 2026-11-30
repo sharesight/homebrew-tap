@@ -37,3 +37,16 @@ brew services start redis@6.2.6
 | Config | `$(brew --prefix)/etc/redis.conf` | `$(brew --prefix)/etc/redis@7.2.4/redis.conf` |
 | Data | `$(brew --prefix)/var/db/redis` | `$(brew --prefix)/var/db/redis@7.2.4` |
 | Log | `$(brew --prefix)/var/log/redis.log` | `$(brew --prefix)/var/log/redis@7.2.4.log` |
+
+## Valkey
+
+`valkey@7.2.4` is keg-only, like the Redis formulae. Valkey 7.2.4 is a fork of Redis 7.2.4 and still installs `redis-server`, `redis-cli` etc., so use `$(brew --prefix valkey@7.2.4)/bin/redis-cli`. It also listens on port 6379, so stop any running Redis first:
+
+```bash
+brew install sharesight/tap/valkey@7.2.4
+brew services stop redis@7.2.4               # or whichever Redis is running
+brew services start sharesight/tap/valkey@7.2.4
+$(brew --prefix valkey@7.2.4)/bin/redis-cli INFO server | grep redis_version
+```
+
+Config is `$(brew --prefix)/etc/valkey@7.2.4/valkey.conf`, data is `$(brew --prefix)/var/db/valkey@7.2.4` and the log is `$(brew --prefix)/var/log/valkey@7.2.4.log`.
