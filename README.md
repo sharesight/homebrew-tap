@@ -40,14 +40,14 @@ brew services start redis@6.2.6
 
 ## Valkey
 
-`valkey@7.2.4` is keg-only, like the Redis formulae. Valkey 7.2.4 is a fork of Redis 7.2.4 and still installs `redis-server`, `redis-cli` etc. (not `valkey-*`), and they aren't on `PATH`; use `$(brew --prefix valkey@7.2.4)/bin`.
+`valkey@7.2.6` is keg-only, like the Redis formulae. It installs `valkey-server`, `valkey-cli` etc., plus `redis-*` symlinks to them. They aren't on `PATH`; use `$(brew --prefix valkey@7.2.6)/bin`.
 
 It also listens on port 6379, so only one Redis or Valkey can run at a time. It has its own config and data, so switching starts with an empty database.
 
 Install:
 
 ```bash
-brew install sharesight/tap/valkey@7.2.4
+brew install sharesight/tap/valkey@7.2.6
 ```
 
 Run as a service (stop any running Redis first):
@@ -55,30 +55,30 @@ Run as a service (stop any running Redis first):
 ```bash
 brew services list | grep -iE 'redis|valkey' # see what's running
 brew services stop redis@7.2.4               # or whichever Redis is running
-brew services start sharesight/tap/valkey@7.2.4
+brew services start sharesight/tap/valkey@7.2.6
 ```
 
 Or run it in the foreground:
 
 ```bash
-$(brew --prefix valkey@7.2.4)/bin/redis-server $(brew --prefix)/etc/valkey@7.2.4/valkey.conf
+$(brew --prefix valkey@7.2.6)/bin/valkey-server $(brew --prefix)/etc/valkey@7.2.6/valkey.conf
 ```
 
-Verify. Valkey 7.2.4 reports `redis_version:7.2.4` like Redis, so check that `executable` and `config_file` point to `valkey@7.2.4`:
+Verify. Valkey reports `redis_version:7.2.4` for compatibility, plus its own `valkey_version`:
 
 ```bash
-$(brew --prefix valkey@7.2.4)/bin/redis-cli INFO server | grep -E 'redis_version|executable|config_file'
+$(brew --prefix valkey@7.2.6)/bin/valkey-cli INFO server | grep -E 'server_name|valkey_version|redis_version'
 ```
 
 Switch back:
 
 ```bash
-brew services stop valkey@7.2.4
+brew services stop valkey@7.2.6
 brew services start redis@7.2.4
 ```
 
-| | `valkey@7.2.4` |
+| | `valkey@7.2.6` |
 |---|---|
-| Config | `$(brew --prefix)/etc/valkey@7.2.4/valkey.conf` |
-| Data | `$(brew --prefix)/var/db/valkey@7.2.4` |
-| Log | `$(brew --prefix)/var/log/valkey@7.2.4.log` |
+| Config | `$(brew --prefix)/etc/valkey@7.2.6/valkey.conf` |
+| Data | `$(brew --prefix)/var/db/valkey@7.2.6` |
+| Log | `$(brew --prefix)/var/log/valkey@7.2.6.log` |
